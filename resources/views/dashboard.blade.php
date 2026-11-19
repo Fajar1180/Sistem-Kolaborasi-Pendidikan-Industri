@@ -81,42 +81,42 @@
         <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             @if ($user->role === 'admin')
                 <a href="{{ route('admin.users.index') }}" class="rounded-lg bg-white p-4 shadow-sm hover:shadow border-l-4 border-blue-500">
-                    <h4 class="font-medium text-blue-900">👥 Pengelolaan Pengguna</h4>
+                    <h4 class="font-medium text-blue-900">Pengelolaan Pengguna</h4>
                     <p class="mt-1 text-xs text-slate-500">Tambah, ubah, nonaktifkan akun</p>
                 </a>
                 <a href="{{ route('admin.rekap.index') }}" class="rounded-lg bg-white p-4 shadow-sm hover:shadow border-l-4 border-green-500">
-                    <h4 class="font-medium text-green-900">📊 Rekap & Laporan</h4>
+                    <h4 class="font-medium text-green-900">Rekap & Laporan</h4>
                     <p class="mt-1 text-xs text-slate-500">Statistik, ekspor Excel</p>
                 </a>
                 <a href="{{ route('admin.import.index') }}" class="rounded-lg bg-white p-4 shadow-sm hover:shadow border-l-4 border-purple-500">
-                    <h4 class="font-medium text-purple-900">📂 Impor Data CSV</h4>
+                    <h4 class="font-medium text-purple-900">Impor Data CSV</h4>
                     <p class="mt-1 text-xs text-slate-500">Bulk import mahasiswa/dosen/mitra</p>
                 </a>
             @elseif ($user->role === 'dosen')
                 <a href="{{ route('dosen.pengajuan.index') }}" class="rounded-lg bg-white p-4 shadow-sm hover:shadow border-l-4 border-red-500">
-                    <h4 class="font-medium text-red-900">📋 Persetujuan Pengajuan</h4>
+                    <h4 class="font-medium text-red-900">Persetujuan Pengajuan</h4>
                     <p class="mt-1 text-xs text-slate-500">Setujui / revisi pengajuan mahasiswa</p>
                 </a>
                 <a href="{{ route('dosen.bimbingan.index') }}" class="rounded-lg bg-white p-4 shadow-sm hover:shadow border-l-4 border-blue-500">
-                    <h4 class="font-medium text-blue-900">👨‍🎓 Bimbingan Mahasiswa</h4>
+                    <h4 class="font-medium text-blue-900">Bimbingan Mahasiswa</h4>
                     <p class="mt-1 text-xs text-slate-500">Pantau progress, berikan feedback</p>
                 </a>
             @elseif ($user->role === 'mitra')
                 <a href="{{ route('mitra.program.index') }}" class="rounded-lg bg-white p-4 shadow-sm hover:shadow border-l-4 border-green-500">
-                    <h4 class="font-medium text-green-900">💼 Peluang Saya</h4>
+                    <h4 class="font-medium text-green-900">Peluang Saya</h4>
                     <p class="mt-1 text-xs text-slate-500">Buat, ubah, publikasikan program</p>
                 </a>
                 <a href="{{ route('mitra.penilaian.index') }}" class="rounded-lg bg-white p-4 shadow-sm hover:shadow border-l-4 border-purple-500">
-                    <h4 class="font-medium text-purple-900">⭐ Penilaian Peserta</h4>
+                    <h4 class="font-medium text-purple-900">Penilaian Peserta</h4>
                     <p class="mt-1 text-xs text-slate-500">Nilai capaian mahasiswa</p>
                 </a>
             @else {{-- Mahasiswa --}}
                 <a href="{{ route('mahasiswa.program.index') }}" class="rounded-lg bg-white p-4 shadow-sm hover:shadow border-l-4 border-blue-500">
-                    <h4 class="font-medium text-blue-900">🔍 Cari Peluang Program</h4>
+                    <h4 class="font-medium text-blue-900">Cari Peluang Program</h4>
                     <p class="mt-1 text-xs text-slate-500">Jelajahi magang, KP, kolaborasi</p>
                 </a>
                 <a href="{{ route('mahasiswa.pendaftaran.index') }}" class="rounded-lg bg-white p-4 shadow-sm hover:shadow border-l-4 border-green-500">
-                    <h4 class="font-medium text-green-900">📝 Pendaftaran Saya</h4>
+                    <h4 class="font-medium text-green-900">Pendaftaran Saya</h4>
                     <p class="mt-1 text-xs text-slate-500">Status pengajuan & dokumen</p>
                 </a>
             @endif

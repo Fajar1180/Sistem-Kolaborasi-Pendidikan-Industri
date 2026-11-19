@@ -1,74 +1,81 @@
-<x-guest-layout>
-    <x-auth-card>
-        <div class="mb-6 text-center">
-            <h2 class="text-2xl font-bold text-gray-900">Daftar Sebagai Mitra Industri</h2>
-            <p class="text-sm text-gray-600 mt-2">
-                Buat akun untuk perwakilan perusahaan industri
-            </p>
+@extends('layouts.guest')
+
+@section('title', 'Daftar Mitra Industri')
+@section('subtitle', 'Buat akun mitra untuk menawarkan program kolaborasi')
+
+@section('content')
+    @if (session('status'))
+        <div class="mb-4 rounded bg-green-100 px-3 py-2 text-sm text-green-800">{{ session('status') }}</div>
+    @endif
+
+    <form method="POST" action="{{ route('register-mitra.store') }}" class="space-y-4">
+        @csrf
+
+        <div>
+            <label for="name" class="block text-sm font-medium">Nama Kontak Person</label>
+            <input id="name" name="name" type="text" placeholder="Nama lengkap" value="{{ old('name') }}" required autofocus
+                   class="mt-1 w-full rounded border border-slate-300 px-3 py-2 focus:border-blue-500 focus:outline-none">
+            @error('name')
+                <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+            @enderror
         </div>
 
-        <form method="POST" action="{{ route('register-mitra') }}">
-            @csrf
+        <div>
+            <label for="company" class="block text-sm font-medium">Nama Perusahaan</label>
+            <input id="company" name="company" type="text" placeholder="PT. Nama Perusahaan" value="{{ old('company') }}" required
+                   class="mt-1 w-full rounded border border-slate-300 px-3 py-2 focus:border-blue-500 focus:outline-none">
+            @error('company')
+                <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+            @enderror
+        </div>
 
-            <!-- Kontak Person -->
-            <div class="mb-4">
-                <x-input-label for="name" value="Nama Kontak Person" required />
-                <x-text-input id="name" name="name" type="text" placeholder="Nama lengkap" :value="old('name')" required autofocus />
-                <x-input-error :messages="$errors->get('name')" class="mt-1" />
-            </div>
+        <div>
+            <label for="email" class="block text-sm font-medium">Email Perusahaan</label>
+            <input id="email" name="email" type="email" placeholder="email@perusahaan.com" value="{{ old('email') }}" required
+                   class="mt-1 w-full rounded border border-slate-300 px-3 py-2 focus:border-blue-500 focus:outline-none">
+            @error('email')
+                <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+            @enderror
+        </div>
 
-            <!-- Nama Perusahaan -->
-            <div class="mb-4">
-                <x-input-label for="company" value="Nama Perusahaan" required />
-                <x-text-input id="company" name="company" type="text" placeholder="PT. Nama Perusahaan" :value="old('company')" required />
-                <x-input-error :messages="$errors->get('company')" class="mt-1" />
-            </div>
+        <div>
+            <label for="phone" class="block text-sm font-medium">Nomor Telepon</label>
+            <input id="phone" name="phone" type="tel" placeholder="081234567890" value="{{ old('phone') }}" required
+                   class="mt-1 w-full rounded border border-slate-300 px-3 py-2 focus:border-blue-500 focus:outline-none">
+            @error('phone')
+                <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+            @enderror
+        </div>
 
-            <!-- Email Perusahaan -->
-            <div class="mb-4">
-                <x-input-label for="email" value="Email Perusahaan" required />
-                <x-text-input id="email" name="email" type="email" placeholder="email@perusahaan.com" :value="old('email')" required />
-                <x-input-error :messages="$errors->get('email')" class="mt-1" />
-            </div>
+        <div>
+            <label for="password" class="block text-sm font-medium">Password</label>
+            <input id="password" name="password" type="password" placeholder="Minimal 8 karakter" required
+                   class="mt-1 w-full rounded border border-slate-300 px-3 py-2 focus:border-blue-500 focus:outline-none">
+            @error('password')
+                <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+            @enderror
+        </div>
 
-            <!-- Nomor Telepon -->
-            <div class="mb-4">
-                <x-input-label for="phone" value="Nomor Telepon" required />
-                <x-text-input id="phone" name="phone" type="tel" placeholder="081234567890" :value="old('phone')" required />
-                <x-input-error :messages="$errors->get('phone')" class="mt-1" />
-            </div>
+        <div>
+            <label for="password_confirmation" class="block text-sm font-medium">Konfirmasi Password</label>
+            <input id="password_confirmation" name="password_confirmation" type="password" placeholder="Ulangi password" required
+                   class="mt-1 w-full rounded border border-slate-300 px-3 py-2 focus:border-blue-500 focus:outline-none">
+            @error('password_confirmation')
+                <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+            @enderror
+        </div>
 
-            <!-- Password -->
-            <div class="mb-4">
-                <x-input-label for="password" value="Password" required />
-                <x-text-input id="password" name="password" type="password" placeholder="Minimal 8 karakter" required />
-                <x-input-error :messages="$errors->get('password')" class="mt-1" />
-            </div>
+        <button type="submit" class="w-full rounded bg-green-600 px-4 py-2 font-medium text-white hover:bg-green-700">
+            Daftar
+        </button>
 
-            <!-- Confirm Password -->
-            <div class="mb-6">
-                <x-input-label for="password_confirmation" value="Konfirmasi Password" required />
-                <x-text-input id="password_confirmation" name="password_confirmation" type="password" placeholder="Ulangi password" required />
-                <x-input-error :messages="$errors->get('password_confirmation')" class="mt-1" />
+        <div class="border-t border-slate-200 pt-4">
+            <p class="text-center text-sm text-slate-600">Sudah punya akun?</p>
+            <div class="mt-2 text-center">
+                <a href="{{ route('login') }}" class="block rounded bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700">
+                    Masuk
+                </a>
             </div>
-
-            <!-- Submit Button -->
-            <div class="mb-4">
-                <x-primary-button type="submit" class="w-full">
-                    Daftar Akun Mitra
-                </x-primary-button>
-            </div>
-
-            <!-- Terms -->
-            <div class="text-sm text-gray-600 mb-6 text-center">
-                Dengan mendaftar, Anda menyetujui bahwa akun harus disetujui admin terlebih dahulu sebelum dapat login.
-            </div>
-
-            <!-- Link to Login -->
-            <div class="text-center text-sm">
-                <span class="text-gray-600">Sudah punya akun?</span>
-                <a href="{{ route('login') }}" class="text-blue-600 hover:underline font-medium ml-1">Login</a>
-            </div>
-        </form>
-    </x-auth-card>
-</x-guest-layout>
+        </div>
+    </form>
+@endsection
