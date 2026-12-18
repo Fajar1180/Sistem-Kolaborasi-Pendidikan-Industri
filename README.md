@@ -125,6 +125,65 @@ Semua password: `password`
 
 ---
 
+## 🚀 Cara Menjalankan (Live Demo)
+
+1. Clone & masuk ke repo:
+   ```bash
+   git clone https://github.com/Fajar1180/Sistem-Kolaborasi-Pendidikan-Industri.git
+   cd Sistem-Kolaborasi-Pendidikan-Industri
+   ```
+2. Install dependensi:
+   ```bash
+   composer install
+   npm install && npm run build
+   ```
+3. Siapkan environment + konfigurasi database:
+   ```bash
+   cp .env.example .env
+   # di .env: DB_CONNECTION=mysql, DB_DATABASE=kolaborasi_db (atau skp_db), DB_USERNAME=root, DB_PASSWORD=(kosong untuk Laragon)
+   php artisan key:generate
+   ```
+4. Migrasi + seeder:
+   ```bash
+   php artisan migrate --seed
+   ```
+5. Jalankan server:
+   ```bash
+   php artisan serve
+   ```
+6. Buka http://127.0.0.1:8000 lalu login dengan akun seeder di atas (password: `password`).
+
+> Screenshot di bawah diambil dengan `php artisan serve --host=127.0.0.1 --port=8083`.
+
+## 📸 Tampilan Aplikasi
+
+### Beranda (Landing Page)
+
+![Halaman beranda](docs/img/01-home.png)
+*Halaman publik tanpa login, dengan tombol masuk & kontak admin.*
+
+### Halaman Login
+
+![Form login](docs/img/02-login.png)
+*Login terpusat untuk semua peran (admin, dosen, mahasiswa, mitra).*
+
+### Manajemen Pengguna (Admin)
+
+![Manajemen pengguna](docs/img/03-admin-users.png)
+*Area admin: daftar akun, toggle aktif/nonaktif, dan impor massal.*
+
+### Pengawasan Pengajuan (Admin)
+
+![Daftar pengajuan](docs/img/04-admin-pengajuan.png)
+*Admin memantau seluruh pengajuan penempatan mahasiswa ke mitra.*
+
+### Rekapitulasi (Admin)
+
+![Rekapitulasi](docs/img/05-admin-rekap.png)
+*Statistik pendaftaran per status/prodi/mitra/program, dapat diekspor Excel.*
+
+---
+
 ## Struktur Proyek
 
 ```
